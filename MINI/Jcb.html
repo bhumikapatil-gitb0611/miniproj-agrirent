@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Type of Machinery – ROTARY TILLER</title>
+  <font-family: 'times new roman', serif> 
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2a4a1e;
+      --green-mid: #3d6b2c;
+      --green-light: #6aaa3e;
+      --cream: #f5f0e8;
+      --gold: #d4a017;
+      --white: #ffffff;
+      --shadow: rgba(0,0,0,0.25);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Times New Roman', serif;
+      background: linear-gradient(160deg, #e8f0df 0%, #c9dbb2 30%, #7aaa52 65%, #3d6b2c 100%);
+      color: var(--green-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 2.5rem 2rem 1rem;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--white);
+      text-shadow: 2px 3px 8px var(--shadow);
+      letter-spacing: 0.04em;
+    }
+    header h1 span { color: var(--gold); }
+
+    /* ── MAIN LAYOUT ── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 3rem;
+      align-items: start;
+    }
+
+    /* ── LEFT COLUMN: image + features ── */
+    .left-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .image-card {
+      background: rgba(255,255,255,0.88);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+    .image-card img {
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+      animation: floatUp 3s ease-in-out infinite alternate;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-8px); }
+    }
+
+    .features-card {
+      background: rgba(255,255,255,0.75);
+      border-radius: 18px;
+      padding: 1.4rem 1.8rem;
+      box-shadow: 0 6px 24px var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .features-card h2 {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.9rem;
+    }
+    .features-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .features-card li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--green-dark);
+      line-height: 1.4;
+    }
+    .features-card li::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(106,170,62,0.3);
+    }
+
+    /*Calendar*/
+    .right-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .panel {
+      background: rgba(255,255,255,0.80);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 6px 24px var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .panel h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1.1rem;
+      border-bottom: 2px solid var(--green-light);
+      padding-bottom: 0.5rem;
+    }
+
+    /* Time Range Radio */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--green-dark);
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .radio-label:hover { background: rgba(106,170,62,0.12); }
+    .radio-label input[type="radio"] { display: none; }
+    .radio-custom {
+      width: 20px; height: 20px;
+      border: 2px solid var(--green-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+    .radio-custom::after {
+      content: '';
+      width: 10px; height: 10px;
+      background: var(--green-light);
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.2s;
+    }
+    .radio-label input[type="radio"]:checked ~ .radio-custom {
+      border-color: var(--green-light);
+    }
+    .radio-label input[type="radio"]:checked ~ .radio-custom::after {
+      opacity: 1; transform: scale(1);
+    }
+    .radio-label input[type="radio"]:checked ~ .radio-text {
+      color: var(--green-mid);
+      font-weight: 700;
+    }
+
+    /* ── CALENDAR ── */
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .cal-nav {
+      background: var(--green-light);
+      border: none;
+      border-radius: 8px;
+      width: 32px; height: 32px;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .cal-nav:hover { background: var(--green-mid); }
+    .cal-month-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-day-name {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--green-mid);
+      padding-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--green-dark);
+      transition: background 0.15s, color 0.15s;
+      border: none; background: transparent;
+    }
+    .cal-day:hover:not(.empty):not(.today):not(.selected) {
+      background: rgba(106,170,62,0.18);
+    }
+    .cal-day.other-month { color: rgba(42,74,30,0.3); cursor: default; }
+    .cal-day.today {
+      background: rgba(106,170,62,0.25);
+      border: 2px solid var(--green-light);
+      font-weight: 700;
+    }
+    .cal-day.selected {
+      background: var(--green-mid);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(61,107,44,0.4);
+    }
+
+    .selected-date-display {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--green-dark);
+      background: rgba(106,170,62,0.12);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      min-height: 2rem;
+    }
+
+    /* ── CONFIRM BUTTON ── */
+    .confirm-btn {
+      display: block;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(61,107,44,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .confirm-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(61,107,44,0.45);
+    }
+    .confirm-btn:active { transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Type of Machinery – <span>JCB</span></h1>
+</header>
+
+<div class="main-grid">
+
+  <!-- LEFT: Image + Features -->
+  <div class="left-col">
+    <div class="image-card">
+      <!-- Replace src with your actual tractor image path -->
+      <img
+        src= "JCB.jpeg"
+        alt="jcb"
+      />
+    </div>
+
+    <div class="features-card">
+      <h2>Key Functions</h2>
+      <ul>
+        <li>Equipped with a front loader and rear backhoe for versatile operations.</li>
+        <li>Powerful diesel engine suitable for heavy-duty excavation.</li>
+        <li>Hydraulic system allows precise digging and lifting control.</li>
+        <li>Can operate on rough terrains and construction sites.</li>
+    
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT: Time Range + Calendar -->
+  <div class="right-col">
+
+    <div class="panel">
+      <h2>Select the Time Range</h2>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="timeRange" value="2h"/>
+          <span class="radio-custom"></span>
+          <span class="radio-text">2 Hours</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="timeRange" value="6h"/>
+          <span class="radio-custom"></span>
+          <span class="radio-text">6 Hours</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="timeRange" value="1d"/>
+          <span class="radio-custom"></span>
+          <span class="radio-text">One Day</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Select a Date</h2>
+      <div class="calendar-header">
+        <button class="cal-nav" id="prevMonth">&#8249;</button>
+        <div class="cal-month-year" id="monthYear"></div>
+        <button class="cal-nav" id="nextMonth">&#8250;</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="selected-date-display" id="selectedDateDisplay">No date selected</div>
+    </div>
+
+    <button class="confirm-btn" id="confirmBtn">Confirm Booking</button>
+
+  </div>
+</div>
+
+<script>
+  const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MONTH_NAMES = ['January','February','March','April','May','June',
+                       'July','August','September','October','November','December'];
+
+  let current = new Date();
+  let viewYear = current.getFullYear();
+  let viewMonth = current.getMonth();
+  let selectedDate = null;
+
+  function renderCalendar() {
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    // Day name headers
+    DAY_NAMES.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-day-name';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    document.getElementById('monthYear').textContent =
+      MONTH_NAMES[viewMonth] + ' ' + viewYear;
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const daysInPrev = new Date(viewYear, viewMonth, 0).getDate();
+
+    // Previous month filler
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const el = document.createElement('button');
+      el.className = 'cal-day other-month';
+      el.textContent = daysInPrev - i;
+      el.disabled = true;
+      grid.appendChild(el);
+    }
+
+    // Current month days
+    for (let d = 1; d <= daysInMonth; d++) {
+      const el = document.createElement('button');
+      el.className = 'cal-day';
+      el.textContent = d;
+
+      const isToday = d === current.getDate() &&
+                      viewMonth === current.getMonth() &&
+                      viewYear === current.getFullYear();
+      if (isToday) el.classList.add('today');
+
+      if (selectedDate &&
+          selectedDate.d === d &&
+          selectedDate.m === viewMonth &&
+          selectedDate.y === viewYear) {
+        el.classList.add('selected');
+      }
+
+      el.addEventListener('click', () => {
+        selectedDate = { d, m: viewMonth, y: viewYear };
+        document.getElementById('selectedDateDisplay').textContent =
+          `📅  ${MONTH_NAMES[viewMonth]} ${d}, ${viewYear}`;
+        renderCalendar();
+      });
+      grid.appendChild(el);
+    }
+
+    // Next month filler
+    const totalCells = firstDay + daysInMonth;
+    const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (let d = 1; d <= remaining; d++) {
+      const el = document.createElement('button');
+      el.className = 'cal-day other-month';
+      el.textContent = d;
+      el.disabled = true;
+      grid.appendChild(el);
+    }
+  }
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    viewMonth--;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    renderCalendar();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    viewMonth++;
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+  });
+
+  document.getElementById('confirmBtn').addEventListener('click', () => {
+    const timeRange = document.querySelector('input[name="timeRange"]:checked');
+    if (!timeRange || !selectedDate) {
+      alert('Please select both a time range and a date before confirming.');
+      return;
+    }
+    const labels = { '2h': '2 Hours', '6h': '6 Hours', '1d': 'One Day' };
+    alert(`✅ Booking Confirmed!\n\nMachinery: Tractor\nDate: ${MONTH_NAMES[selectedDate.m]} ${selectedDate.d}, ${selectedDate.y}\nDuration: ${labels[timeRange.value]}`);
+  });
+
+  renderCalendar();
+</script>
+</body>
+</html>
